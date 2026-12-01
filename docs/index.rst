@@ -78,6 +78,5 @@ The following actions are possible:
    IscBoundary
    IscEquivalentBranch
    IscEquivalentRadial
-   IscFaultFlow
    IscCIMModelConfiguration
 

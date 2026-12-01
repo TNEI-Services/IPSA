@@ -979,52 +979,6 @@ class IscAnalysisLF:
         """
         pass
 
-class IscFaultFlow:
-    def GetIValue(self, nFieldIndex: int) -> int:
-        """
-        Returns an integer value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The integer value.
-        :rtype: int
-        """
-        pass
-
-    def GetDValue(self, nFieldIndex: int) -> float:
-        """
-        Returns a double value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The double value.
-        :rtype: float
-        """
-        pass
-
-    def GetSValue(self, nFieldIndex: int) -> str:
-        """
-        Returns a string value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The string value.
-        :rtype: str
-        """
-        pass
-
-    def GetBValue(self, nFieldIndex: int) -> bool:
-        """
-        Returns a boolean value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The boolean value.
-        :rtype: bool
-        """
-        pass
-
-
 
 class IscAnalysisFL:
     """
@@ -20467,7 +20421,7 @@ class IscNetwork:
 
     def GetFaultSweepResults(self) -> dict[str, Any]:
         """
-        Returns the fault results for the most recently faulted busbar,including its fault level and the fault current through each network item. Call it after each FaultNextBusbar() that returns True.
+        Returns the fault results for the most recently faulted busbar, including its fault level and the fault current through each network item. Call it after each FaultNextBusbar() that returns True.
         Angles and sequence values are only valid for Symmetric RMS results.
 
         :return: A dictionary with these keys:
