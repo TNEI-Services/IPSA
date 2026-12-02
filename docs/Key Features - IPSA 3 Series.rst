@@ -19,7 +19,7 @@ Add support for three-winding transformer kneepoints drawing.
 
 Fault Level
 ------------
-Add support for running and retrieving results for a new study type, fault level on all busbars with flows.
+Run a new analysis, Fault Flow Sweep, from IscNetwork.
 
 CIM
 ------------

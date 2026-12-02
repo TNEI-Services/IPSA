@@ -1,4 +1,4 @@
-from typing import Dict, List, overload, Tuple, Union
+from typing import Dict, List, overload, Tuple, Union, Any
 
 
 class Isc3WTransformer:
@@ -978,52 +978,6 @@ class IscAnalysisLF:
         :rtype: str
         """
         pass
-
-class IscFaultFlow:
-    def GetIValue(self, nFieldIndex: int) -> int:
-        """
-        Returns an integer value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The integer value.
-        :rtype: int
-        """
-        pass
-
-    def GetDValue(self, nFieldIndex: int) -> float:
-        """
-        Returns a double value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The double value.
-        :rtype: float
-        """
-        pass
-
-    def GetSValue(self, nFieldIndex: int) -> str:
-        """
-        Returns a string value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The string value.
-        :rtype: str
-        """
-        pass
-
-    def GetBValue(self, nFieldIndex: int) -> bool:
-        """
-        Returns a boolean value for the enumerated field.
-
-        :param nFieldIndex: The field index.
-        :type nFieldIndex: int
-        :return: The boolean value.
-        :rtype: bool
-        """
-        pass
-
 
 
 class IscAnalysisFL:
@@ -20419,29 +20373,86 @@ class IscNetwork:
         """
         pass
 
-    def GetFaultFlowResults(self) -> list[IscFaultFlow]:
+    @overload
+    def StartFaultFlowSweep(self, lBusbarUIDs: list[int]) -> int:
         """
-        Gets the results after running a fault level with flows on all busbars.
+        Starts a fault flow sweep across the specified busbars. Each busbar is faulted once, in the order given. If no list, or an empty list, is given, every busbar in the network is included.
 
-        :return: list of all fault flow results.
-        :rtype: list[IscFaultFlow]
+        :param lBusbarUIDs: A list of busbar UIDs to include in the sweep. 
+        :type lBusbarUIDs: list[int]
+        :return: The number of busbars that will be faulted during the sweep. Returns 0 if the sweep could not be started.
+        :rtype: int
         """
         pass
 
-    def WriteFaultFlowsCSV(self, strFilePath: str = "", bOpen: bool = True) -> str:
+    @overload
+    def StartFaultFlowSweep(self, lBusbarNames: list[str]) -> int:
         """
-        Writes the results after running a fault level with flows on all busbars to a file, and have an option to open the file after writing.
+        Starts a fault flow sweep across the specified busbars. Each busbar is faulted once, in the order given. If no list, or an empty list, is given, every busbar in the network is included.
 
-        :param strFilePath: Name of the file to write the results to. Default empty. If the filename is invalid, IPSA will attempt to write to a temp file.
-        :type strFilePath: str
-        :param bOpen: Option to automatically open the results file after finishing writing. Default to True.
-        :type bOpen: bool
-        :return: Name of the file that the results have been written to.
-        :rtype: str
+        :param lBusbarNames: A list of busbar names to include in the sweep.
+        :type lBusbarNames: list[str]
+        :return: The number of busbars that will be faulted during the sweep. Returns 0 if the sweep could not be started.
+        :rtype: int
         """
         pass
-    
-    
+
+    def StartFaultFlowSweep(self, lBusbarNames: list[str]) -> int:
+        """
+        Starts a fault flow sweep across the specified busbars. Each busbar is faulted once, in the order given. If no list, or an empty list, is given, every busbar in the network is included.
+
+        :param lBusbarUIDs: A list of busbar UIDs to include in the sweep. 
+        :type lBusbarUIDs: list[int]
+        :param lBusbarNames: A list of busbar names to include in the sweep. 
+        :type lBusbarNames: list[str]
+        :return: The number of busbars that will be faulted during the sweep. Returns 0 if the sweep could not be started.
+        :rtype: int
+        """
+        pass
+
+    def FaultNextBusbar(self) -> bool:
+        """
+        Faults the next busbar in the sweep. After the last busbar, the sweep ends by itself and the busbar fault levels are loaded into IPSA, as after a fault level study.
+
+        :return: True if the next busbar was successfully faulted. Returns False when all busbars have been faulted or when the sweep has stopped.
+        :rtype: bool
+        """
+        pass
+
+    def GetFaultSweepResults(self) -> dict[str, Any]:
+        """
+        Returns the fault results for the most recently faulted busbar, including its fault level and the fault current through each network item. Call it after each FaultNextBusbar() that returns True.
+        Angles and sequence values are only valid for Symmetric RMS results.
+
+        :return: A dictionary with these keys:
+
+                - res["FaultedBusbarUID"] - the UID of the busbar faulted
+                - res["FaultedBusbarName"] – the name of the busbar faulted
+                - res["Busbar"] – the fault level at that busbar
+                - res["Items"] – the fault current through each item, by item UID
+
+        :rtype: dict[str, Any]
+        """
+        pass
+
+    def EndFaultFlowSweep(self) -> None:
+        """
+        Stops the fault flow sweep before all busbars have been faulted. The sweep ends automatically once all busbars have been processed. This function is only required when stopping the sweep early.
+        The maximum fault flows recorded up to that point are retained and remain available for export using WriteFaultMaxFlowsCSV().
+
+        """
+        pass
+
+    def WriteFaultMaxFlowsCSV(self, strFilePath: str) -> bool:
+        """
+        Writes the maximum fault flow results to a CSV file in the same format as the IPSA desktop study.  Each row represents a network item, including its highest recorded current and the busbar fault that caused it.
+        This function can be called while the sweep is in progress or after the sweep has finished.
+        
+        :param: strFilePath (str) – The file path of the output CSV file.
+        :return: True if the CSV file is written successfully. Returns False if there are no results to write, the file path is empty, or the file cannot be written.
+        :rtype: bool
+        """
+        pass 
     
     def GetAnalysisHM(self):
         """
